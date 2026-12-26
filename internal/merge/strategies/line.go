@@ -35,7 +35,7 @@ func GitLineMerge(base, ours, theirs string) LineMergeResult {
 	return LineMerge(base, ours, theirs)
 }
 
-func gitMergeFile(base, ours, theirs string) (LineMergeResult, bool) {
+func gitMergeFile(base, ours, theirs string, options ...string) (LineMergeResult, bool) {
 	dir, err := os.MkdirTemp("", "fuse-merge-")
 	if err != nil {
 		return LineMergeResult{}, false
@@ -49,8 +49,8 @@ func gitMergeFile(base, ours, theirs string) (LineMergeResult, bool) {
 			return LineMergeResult{}, false
 		}
 	}
-	cmd := exec.Command("git", "merge-file", "-p",
-		"-L", "HEAD", "-L", "base", "-L", "theirs", of, bf, tf)
+	args := append([]string{"merge-file", "-p"}, options...)
+	cmd := exec.Command("git", append(args, "-L", "HEAD", "-L", "base", "-L", "theirs", of, bf, tf)...)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	err = cmd.Run()

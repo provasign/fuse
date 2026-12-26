@@ -363,8 +363,11 @@ because tree-sitter's Go grammar tolerates constructs `gofmt` rejects.
 ## Language Support
 
 Symbol-level merge: Go, TypeScript, TSX, JavaScript, Python, Java, Rust.
-Config formats (JSON, YAML, TOML): line merge first, structural deep merge
-on conflict. Everything else: git-equivalent line merge.
+Config formats (JSON, YAML, TOML): line merge first. On conflict the three
+versions are merged as data, and the result is accepted only as the authors'
+own text that parses to exactly that data: comments, order, every YAML document
+and every digit stay. When the two changes disagree, or one side deleted what
+the other changed, it is a conflict with git's markers. Everything else: git-equivalent line merge.
 
 ---
 

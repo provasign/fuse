@@ -47,16 +47,3 @@ func TestDeref(t *testing.T) {
 		t.Errorf("got %v", got)
 	}
 }
-
-func TestAsMap_Variants(t *testing.T) {
-	if asMap(map[string]any{"a": 1}) == nil {
-		t.Error("string map")
-	}
-	if asMap(map[any]any{"a": 1}) == nil {
-		t.Error("any map")
-	}
-	// non-map -> nil
-	if asMap("not-a-map") != nil {
-		t.Error("string should be nil")
-	}
-}

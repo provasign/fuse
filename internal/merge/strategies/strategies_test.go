@@ -135,7 +135,7 @@ func TestConfigMergeJSONConflict(t *testing.T) {
 	if !r.HasConflict {
 		t.Errorf("expected conflict")
 	}
-	if !strings.Contains(r.Merged, "__fuse_conflict__") {
+	if !strings.Contains(r.Merged, "<<<<<<<") || !strings.Contains(r.Merged, ">>>>>>>") {
 		t.Errorf("expected conflict marker: %s", r.Merged)
 	}
 }

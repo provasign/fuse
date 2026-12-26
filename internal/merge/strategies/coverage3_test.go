@@ -132,7 +132,6 @@ func TestLineMerge_EmptyBase(t *testing.T) {
 // ── ConfigMerge: unknown / unsupported language falls back to line merge ──
 
 func TestConfigMerge_UnknownLangFallback(t *testing.T) {
-	// core.LangUnknown has no parserFor → falls back to LineMerge
 	base := "key: value\n"
 	ours := "key: value\nfoo: 1\n"
 	theirs := "key: value\nbar: 2\n"
@@ -142,7 +141,7 @@ func TestConfigMerge_UnknownLangFallback(t *testing.T) {
 	}
 }
 
-// ── ConfigMerge: parse error → line fallback ──
+// ── ConfigMerge: parse error → conflict ──
 
 func TestConfigMerge_ParseError(t *testing.T) {
 	res := ConfigMerge(core.LangJSON, `{"a":1}`, `{bad json`, `{"b":2}`)
@@ -152,7 +151,6 @@ func TestConfigMerge_ParseError(t *testing.T) {
 }
 
 // ── ConfigMerge: scalar conflict (both sides changed differently) ──
-// mergeValue: conflict → struct marker
 
 func TestConfigMerge_ScalarConflict(t *testing.T) {
 	base := `{"port": 8080}`
@@ -166,7 +164,6 @@ func TestConfigMerge_ScalarConflict(t *testing.T) {
 }
 
 // ── ConfigMerge: both sides deleted a key ──
-// mergeMaps: !hasO && !hasT case
 
 func TestConfigMerge_BothSidesDeletedKey(t *testing.T) {
 	base := `{"a":1,"b":2}`
@@ -178,35 +175,7 @@ func TestConfigMerge_BothSidesDeletedKey(t *testing.T) {
 	}
 }
 
-// ── ConfigMerge: ours deleted key, theirs changed it ──
-// mergeMaps: !hasO case where theirs != base → keep theirs
-
-func TestConfigMerge_OursDeletedTheirsChanged(t *testing.T) {
-	base := `{"a":1,"b":2}`
-	ours := `{"a":1}`          // deleted b
-	theirs := `{"a":1,"b":99}` // changed b
-	res := ConfigMerge(core.LangJSON, base, ours, theirs)
-	// b was changed by theirs and deleted by ours; theirs wins
-	if res.Merged == "" {
-		t.Error("empty merged")
-	}
-}
-
-// ── ConfigMerge: theirs deleted key, ours changed it ──
-// mergeMaps: !hasT case where ours != base → keep ours
-
-func TestConfigMerge_TheirsDeletedOursChanged(t *testing.T) {
-	base := `{"a":1,"b":2}`
-	ours := `{"a":1,"b":99}` // changed b
-	theirs := `{"a":1}`      // deleted b
-	res := ConfigMerge(core.LangJSON, base, ours, theirs)
-	if res.Merged == "" {
-		t.Error("empty merged")
-	}
-}
-
 // ── ConfigMerge: mergeValue where ours and theirs are both maps, base==nil ──
-// mergeValue: isMap(ours) && isMap(theirs) && base==nil
 
 func TestConfigMerge_NewNestedKeyBothSides(t *testing.T) {
 	base := `{"x": 1}`
@@ -222,7 +191,6 @@ func TestConfigMerge_NewNestedKeyBothSides(t *testing.T) {
 }
 
 // ── ConfigMerge: TOML round-trip ──
-// encoderFor: TOML path (encoderFor returns the toml.Marshal branch)
 
 func TestConfigMerge_TOMLRoundTrip(t *testing.T) {
 	base := `[server]\nport = 8080\n`
