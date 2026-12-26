@@ -6,7 +6,7 @@ permissions:
   contents: write
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  GO_VERSION: "1.26.3"
+  GO_VERSION: "1.26.12"
 jobs:
   build-linux:
     name: Build linux/${{ matrix.goarch }}
@@ -41,7 +41,10 @@ jobs:
 
   build-darwin:
     name: Build darwin/${{ matrix.goarch }}
-    runs-on: macos-latest
+    # Not macos-latest: GitHub often has no machine for it and gives up after
+    # 15 minutes, which would leave a release without its checksums. The
+    # macOS SDK is universal, so an Intel machine builds both.
+    runs-on: macos-15-intel
     strategy:
       matrix:
         goarch: [amd64, arm64]
