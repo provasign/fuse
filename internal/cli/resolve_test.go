@@ -10,7 +10,7 @@ import (
 
 // skipIfNoPOSIXShell skips agent-invocation tests on Windows: the fake
 // agents are POSIX shell one-liners, and `fuse resolve --agent` itself is
-// documented as POSIX-shell only for now (see NEXT_STEPS.md §5).
+// documented as POSIX-shell only for now.
 func skipIfNoPOSIXShell(t *testing.T) {
 	t.Helper()
 	if runtime.GOOS == "windows" {

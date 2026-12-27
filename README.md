@@ -2,8 +2,6 @@
 
 > **Symbol-aware Git merge driver. Auto-resolves the conflicts that shouldn't exist — and never does worse than git.**
 
-> **Embedded Grove:** Fuse links Grove directly and opens the on-disk index in-process. No `grove serve` daemon, no `grove_url`, no token — if old docs mention them, you're on a pre-embedded build.
-
 ---
 
 You're running multiple AI agents in parallel. Or an agent and your human developers. They all commit to the same files.
@@ -182,7 +180,7 @@ validated resolution, and pushes:
             fuse resolve "$prompt" --agent "claude -p" --apply
           done
           git add -A
-          git -c user.name=fuse-bot -c user.email=bot@users.noreply.github.com             commit -m "fuse: AI-resolved merge conflicts"
+          git -c user.name=fuse-bot -c user.email=bot@users.noreply.github.com commit -m "fuse: AI-resolved merge conflicts"
           git push
 ```
 
@@ -221,7 +219,7 @@ Fuse exists for the layer above:
 **Homebrew (macOS / Linux):**
 
 ```bash
-brew install provasign/tap/fuse   # one tap for the family
+brew install provasign/tap/fuse
 ```
 
 **Binary install:**
@@ -234,7 +232,7 @@ curl -fsSL https://raw.githubusercontent.com/provasign/fuse/main/install.sh | ba
 irm https://raw.githubusercontent.com/provasign/fuse/main/install.ps1 | iex
 
 # Pin a specific version
-VERSION=v0.4.0 curl -fsSL https://raw.githubusercontent.com/provasign/fuse/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/provasign/fuse/main/install.sh | VERSION=v0.13.4 bash
 ```
 
 Installs to `~/bin` by default. Set `INSTALL_DIR=/usr/local/bin` to override.
@@ -392,32 +390,6 @@ Every merge decision is appended to `.git/fuse/audit.json`:
 `fuse status` prints the recent entries.
 
 ---
-
-## Quick Start
-
-```bash
-# Build
-make build
-
-# Full setup: merge driver + MCP registration + agent steering instructions
-./bin/fuse init
-
-# Or merge driver only
-./bin/fuse install
-
-# Show resolved config
-./bin/fuse config
-
-# Test a three-way merge directly (no Git required)
-./bin/fuse merge base.go ours.go theirs.go path/in/repo.go
-# Exit 0 = clean; Exit 1 = conflict markers written to ours.go
-
-# Score fuse against your own merge history
-./bin/fuse bench . --limit 200
-
-# Agent integration: stdio MCP server with four tools
-./bin/fuse mcp .
-```
 
 ## MCP Tools
 
